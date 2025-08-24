@@ -1,0 +1,5 @@
+-- Example route: client requests to add xp (for demo via UI button)
+BASEWEB.Net.register("stats:addxp", function(ply, payload)
+local amt = math.Clamp(tonumber(payload.amount) or 0, 0, 1000)
+BASEWEB.Models.PlayerStats:addXP(ply, amt)
+end)

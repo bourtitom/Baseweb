@@ -1,0 +1,13 @@
+/* Note: GMod's DHTML allows asset://garrysmod paths. If that fails for you,
+inline CSS in index.html as a fallback. */
+html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+#app { padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: end; margin-bottom: 12px; }
+header h1 { margin: 0; font-size: 20px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.card { padding: 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.label { font-size: 12px; opacity: .7; }
+.value { font-size: 24px; font-weight: 700; }
+.actions { margin-top: 16px; display: flex; gap: 8px; }
+button { padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+button:hover { filter: brightness(1.05); }
