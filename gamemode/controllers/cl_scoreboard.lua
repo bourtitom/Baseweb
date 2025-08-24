@@ -20,7 +20,7 @@ end
 function SCOREBOARD:Refresh()
     self.list:Clear()
     for _, ply in ipairs(player.GetAll()) do
-        local level = (ply.BaseWebStats and ply.BaseWebStats.level) or 1
+        local level = ply:GetNWInt("bw_level", 1)           -- ✅ lit la valeur réseau
         local group = ply.BW_GetGroup and ply:BW_GetGroup() or "user"
         self.list:AddLine(ply:Nick(), ply:Ping(), level, group)
     end
@@ -41,17 +41,22 @@ function GM:ScoreboardHide()
     if IsValid(BASEWEB.Scoreboard) then BASEWEB.Scoreboard:Remove() end
 end
 
--- Auto-refresh while open
+-- Refresh régulier tant qu’ouvert
 hook.Add("Think", "baseweb:sb_refresh", function()
     if IsValid(BASEWEB.Scoreboard) and BASEWEB.Scoreboard:IsVisible() then
-        if BASEWEB.Scoreboard.Refresh and (BASEWEB._sbNext or 0) < CurTime() then
+        if (BASEWEB._sbNext or 0) < CurTime() then
             BASEWEB.Scoreboard:Refresh()
             BASEWEB._sbNext = CurTime() + 1
         end
     end
 end)
 
--- Update when a group changes
+-- Quand un level change (réception côté client local), tente un refresh visuel si ouvert
+BASEWEB.Events:on("stats:changed", "sb_sync_local", function()
+    if IsValid(BASEWEB.Scoreboard) then BASEWEB.Scoreboard:Refresh() end
+end)
+
+-- Quand un groupe change, on refresh aussi
 BASEWEB.Net.register("admin:groupchanged", function()
     if IsValid(BASEWEB.Scoreboard) then BASEWEB.Scoreboard:Refresh() end
 end)
