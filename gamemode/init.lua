@@ -1,8 +1,8 @@
--- File: gamemode/init.lua (SERVER)
-
+-- File: gamemode/init.lua
 AddCSLuaFile("shared.lua")
 AddCSLuaFile("core/sh_boot.lua")
 AddCSLuaFile("core/sh_config.lua")
+AddCSLuaFile("core/sh_admin.lua")
 AddCSLuaFile("core/sh_util.lua")
 AddCSLuaFile("core/sh_events.lua")
 AddCSLuaFile("core/sh_net.lua")
@@ -17,6 +17,7 @@ include("shared.lua")
 
 -- Server-only controllers
 include("controllers/sv_stats.lua")
+include("controllers/sv_admin.lua")        -- ← NEW
 
 -- Example: Console command to grant XP (for testing)
 concommand.Add("bw_givexp", function(ply, cmd, args)
