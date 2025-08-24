@@ -1,8 +1,16 @@
+"baseweb"
 {
-"title": "BaseWeb",
-"author": "kiriaoriginel",
-"category"	"other"
-"version": "0.1.0",
-"base": "sandbox",
-"maps": ["*"]
+    "base"          "sandbox"
+    "title"         "BaseWeb"
+    "version"       "0.1.0"
+    "category"      "rp"
+    "menusystem"    "1"
+
+    "author_name"   "kiriaoriginel"
+    "author_email"  ""
+    "author_url"    ""
+
+    "icon"  ""
+    "info"  ""
+    "hide"  "0"
 }
