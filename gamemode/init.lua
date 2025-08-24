@@ -9,6 +9,9 @@ AddCSLuaFile("core/sh_net.lua")
 AddCSLuaFile("models/sh_playerstats.lua")
 AddCSLuaFile("controllers/cl_stats.lua")
 AddCSLuaFile("ui/cl_ui.lua")
+AddCSLuaFile("ui/hud/cl_hud.lua")
+AddCSLuaFile("controllers/cl_scoreboard.lua")
+-- (No AddCSLuaFile for HTML/CSS/JS assets)
 
 include("shared.lua")
 

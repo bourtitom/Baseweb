@@ -1,6 +1,7 @@
-GM.Name = "BaseWeb"
-GM.Author = "You"
-GM.Email = ""
+-- File: gamemode/shared.lua
+GM.Name    = "BaseWeb"
+GM.Author  = "You"
+GM.Email   = ""
 GM.Website = ""
 
 
@@ -21,7 +22,7 @@ include("models/sh_playerstats.lua")
 
 -- Simple example: Make sure every player has a stats table when spawned
 hook.Add("PlayerInitialSpawn", "baseweb:initStats", function(ply)
-if SERVER then
-BASEWEB.Models.PlayerStats:ensure(ply)
-end
+    if SERVER then
+        BASEWEB.Models.PlayerStats:ensure(ply)
+    end
 end)
